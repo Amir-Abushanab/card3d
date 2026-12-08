@@ -7,10 +7,11 @@ module.exports = {
   workspaces: true,
   root: true,
   packageManager: "pnpm",
-  // The same 3-day cooldown as pnpm-workspace.yaml's minimumReleaseAge (which `pnpm install` enforces too).
-  cooldown: 3,
+  // The same 7-day cooldown as pnpm-workspace.yaml's minimumReleaseAge (which `pnpm install` enforces too),
+  // and as the other Principle Stash repos: compromised releases are usually yanked within days.
+  cooldown: 7,
   // Only ever the `latest` dist-tag, once it's out of the cooldown: a package whose latest is newer than
-  // 3 days is skipped until it isn't (ncu's default would fall back to the highest older version, which can
+  // 7 days is skipped until it isn't (ncu's default would fall back to the highest older version, which can
   // be a stray publish off the latest line).
   target: "@latest",
   format: ["group"],

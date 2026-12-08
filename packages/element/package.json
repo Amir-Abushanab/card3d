@@ -63,9 +63,9 @@
     "@card3d/core": "workspace:^"
   },
   "devDependencies": {
-    "@tanstack/intent": "0.5.7",
-    "tsdown": "^0.23.8",
-    "vite": "^8.4.1",
+    "@tanstack/intent": "0.5.6",
+    "tsdown": "^0.23.7",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }
 }
