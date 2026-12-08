@@ -39,9 +39,9 @@
     "finish": "node apps/studio/finish/cli.mjs"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/changelog-github": "^2.0.0",
     "@changesets/cli": "^3.1.0",
-    "@tanstack/intent": "0.5.7",
+    "@tanstack/intent": "0.5.6",
     "dependency-cruiser": "18.9.0",
     "knip": "6.46.1",
     "npm-check-updates": "23.1.1",
@@ -49,5 +49,5 @@
     "oxlint": "1.94.0",
     "typescript": "^7.0.2"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.25.1"
 }

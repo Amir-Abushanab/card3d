@@ -650,6 +650,18 @@
         "compare.mjs --web --webgl --only 8 designs: all within target (holo-styles' WebGPU rows are known differences); --marquee --web --webgl (CARD3D_NO_ARCHIVE): worst 0.07",
         "pnpm e2e: 49 passed, 1 failed (scene.e2e.ts:216, a camera-path GIF exported twice differs); it fails the same with the engine, web bindings and loader at this batch's base 2978b60 (2/2 runs), so it predates the batch"
       ]
+    },
+    "source:.ncurc.cjs": {
+      "fingerprint": "00f4bb49941210720ebabd53282a22aa1c080c1c9e2cc147a7e3f2bfadc7b19c",
+      "snapshot": {
+        ".ncurc.cjs": "d29d21dfd2bf7b3ae9bbbed1c8f9c68a56fc62fb4452652c459ac1b9ab62dd04"
+      },
+      "head": "8309c631cea0db42fab51ab81fd7892b82d69dec",
+      "outcome": "no-change",
+      "reason": "Dependency cooldown only (ncu 3 -> 7 days); no skill guidance covers it",
+      "evidence": [
+        "Changed: .ncurc.cjs at 8309c631cea0db42fab51ab81fd7892b82d69dec"
+      ]
     }
   }
 }
