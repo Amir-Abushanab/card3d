@@ -22,3 +22,11 @@ packageExtensions:
 # Never resolve a version published less than 7 days ago (minutes), transitive dependencies included.
 # Set explicitly, it is strict: `pnpm install --frozen-lockfile` re-checks every lockfile entry.
 minimumReleaseAge: 10080
+
+permissions:
+  "@card3d/core":
+    skills: true
+  "@card3d/element":
+    skills: true
+  tsdown:
+    skills: false
