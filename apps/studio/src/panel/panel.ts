@@ -8,7 +8,9 @@
  * main.ts owns rebuilding the card and the undo history.
  */
 import { Pane, type FolderApi } from "tweakpane";
-import principleStashMarkUrl from "../assets/principle-stash.svg?inline";
+import principleStashMark1x from "../assets/principle-stash-mark-dark@1x.png?inline";
+import principleStashMark2x from "../assets/principle-stash-mark-dark@2x.png?inline";
+import principleStashMark3x from "../assets/principle-stash-mark-dark@3x.png?inline";
 import {
   CARD_PRESET_CATEGORIES,
   FOIL_COVERAGE_OPTIONS,
@@ -224,7 +226,7 @@ export class Panel {
     this.buildSave();
     // Studio credit, as in wave3d: like the nav on principlestash.com the mark IS the "P" of the name
     // (alt="P"), so the text beside it must not repeat the letter.
-    const mark = h("img", { src: principleStashMarkUrl, alt: "P", width: 11, height: 15 });
+    const mark = h("img", { src: principleStashMark1x, srcset: `${principleStashMark2x} 2x, ${principleStashMark3x} 3x`, alt: "P", width: 11, height: 17 });
     const credit = h(
       "p.c3-credit",
       {},
