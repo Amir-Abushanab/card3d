@@ -581,7 +581,7 @@ Build scripts and procedural macros run only at build time and are not listed. A
 - `parking_lot` 0.12.5 (webgl, apple, android): Copyright (c) 2016 The Rust Project Developers
 - `parking_lot_core` 0.9.12 (webgl, apple, android): Copyright (c) 2016 The Rust Project Developers
 - `percent-encoding` 2.3.2 (apple, android): Copyright (c) 2013-2025 The rust-url developers
-- `pin-project-lite` 0.2.17 (web, webgl): the pin-project-lite authors
+- `pin-project-lite` 0.2.19 (web, webgl): the pin-project-lite authors
 - `png` 0.18.1 (apple, android): Copyright (c) 2015 nwin
 - `pollster` 1.0.2 (apple, android): Copyright (c) 2020-2021 Joshua Barretto
 - `presser` 0.3.1 (android): Copyright (c) 2019 Embark Studios
