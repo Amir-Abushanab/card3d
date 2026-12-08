@@ -424,11 +424,14 @@ button {
   color: rgba(255, 255, 255, 0.82);
 }
 /* The mark is a letter in the sentence, not an icon beside it: it sits on the baseline, and 1.3em is
-   the drop-cap height the lockup runs at on principlestash.com (same as wave3d). */
+   the drop-cap height the lockup runs at on principlestash.com (same as wave3d). The robot P is
+   cut at exactly its shown size (11x17), one file per pixel density, so it is never scaled; its
+   antenna rises above the letter, and the negative margin keeps it from growing the line box. */
 .c3-credit-ps img {
   display: inline-block;
-  width: auto;
-  height: 1.3em;
+  width: 11px;
+  height: 17px;
+  margin-top: calc(1.3em - 17px);
   margin-right: 0.06em;
   vertical-align: baseline;
 }
