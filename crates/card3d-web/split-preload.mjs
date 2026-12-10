@@ -25,9 +25,20 @@ if (!Object.keys(parts).length || Object.values(parts).flat().some((f) => !f) ||
   process.exit(1);
 }
 js = js.replaceAll(FETCH, "const src = fetchPart(new URL(");
+// The table holds the URLs themselves, each a literal `new URL("./file", import.meta.url)`: the one
+// form a bundler (Vite, Rollup, webpack, esbuild) recognises and rewrites to the file it emits. Plain
+// names resolved later (`new URL(name, import.meta.url)`) survive bundling unchanged, so preload asked
+// for files the bundle never had (an unhashed /assets/chunk_N.….wasm, HTTP 404) while the real loads,
+// already literals, went to the right ones.
+const url = (f) => `new URL(${JSON.stringify(f)}, import.meta.url)`;
+const table = Object.entries(parts)
+  .map(([name, files]) => `    ${JSON.stringify(name)}: [${files.map(url).join(", ")}],`)
+  .join("\n");
 js += `
 /** Each part's file, then the chunks it loads first. */
-const PARTS = ${JSON.stringify(parts)};
+const PARTS = {
+${table}
+};
 /** Downloads \`preload\` started, by URL, until a load takes them. */
 const prefetched = new Map();
 /** Files a load has fetched (\`preload\` leaves them be). */
@@ -41,8 +52,7 @@ function fetchPart(url) {
 /** Starts downloading the lazily loaded parts \`names\` (split point names) for their first load. */
 export function preload(names) {
     for (const name of names) {
-        for (const f of PARTS[name] ?? []) {
-            const url = new URL(f, import.meta.url);
+        for (const url of PARTS[name] ?? []) {
             if (taken.has(url.href) || prefetched.has(url.href)) continue;
             const p = fetch(url);
             p.catch(() => prefetched.get(url.href) === p && prefetched.delete(url.href));

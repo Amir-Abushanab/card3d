@@ -595,18 +595,15 @@
       ]
     },
     "source:crates/card3d-web/split-preload.mjs": {
-      "fingerprint": "ef99c37d9fefa9109460137c712046206bc5ea59b8e2c8cb668592d965348fbe",
+      "fingerprint": "5b06d31b6a6262b92b3fcd4a8b50eea11daeedabedd2d93b5d30c76184a013d3",
       "snapshot": {
-        "crates/card3d-web/split-preload.mjs": "725d19183d89ea7adf362c4b6a302f670a274bce1ae8b9f728b9904fadcb3e55"
+        "crates/card3d-web/split-preload.mjs": "0c989335452c755bf5b749a3fc6cdc2c4e5df9069e1afa3e2dcef3fd2ca48592"
       },
-      "head": "003a98524dd7dfbadabf53ac641d6ac24ac0ce52",
+      "head": "b02eb68a51223fac0f8437f340856d51a3ffc49e",
       "outcome": "no-change",
-      "reason": "Build helper (new): adds preload(names) to the split loader. Nothing the skills describe.",
+      "reason": "Build-time change to the wasm-split loader's preload table (literal new URL entries so bundlers rewrite them); the preload API and the skills' guidance are unchanged.",
       "evidence": [
-        "Native renders of all 159 harness designs x 4 poses and the marquee strip (6 states x 2 sizes) byte-identical before/after, but for addon-vines-glass, which differs run to run before the change too (2 channels off by 1)",
-        "pnpm check:rust, cargo test --workspace (incl. new crates/card3d-tools/tests/swaps.rs: 14 swaps each draw as a fresh build)",
-        "compare.mjs --web --webgl --only 8 designs: all within target (holo-styles' WebGPU rows are known differences); --marquee --web --webgl (CARD3D_NO_ARCHIVE): worst 0.07",
-        "pnpm e2e: 49 passed, 1 failed (scene.e2e.ts:216, a camera-path GIF exported twice differs); it fails the same with the engine, web bindings and loader at this batch's base 2978b60 (2/2 runs), so it predates the batch"
+        "Changed: crates/card3d-web/split-preload.mjs at b02eb68a51223fac0f8437f340856d51a3ffc49e"
       ]
     },
     "source:crates/card3d-web/web/fallback.test.mjs": {
