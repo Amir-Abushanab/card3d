@@ -1,5 +1,11 @@
 # @card3d/core
 
+## 0.1.3
+
+### Patch Changes
+
+- [#9](https://github.com/Amir-Abushanab/card3d/pull/9) [`341e3b1`](https://github.com/Amir-Abushanab/card3d/commit/341e3b1598797f0ab9a8ea43c8b009f0279cce29) Thanks [@Amir-Abushanab](https://github.com/Amir-Abushanab)! - `preload()` now asks for the files a bundler actually emits. Its table of parts held plain file names, resolved at run time with `new URL(name, import.meta.url)`, which Vite, Rollup and webpack leave alone, so in a bundled app every preload went to an unhashed `/assets/chunk_N.….wasm` that didn't exist (HTTP 404) and the parts were downloaded a second time when they loaded. The table now holds literal `new URL("./file", import.meta.url)` entries, which bundlers rewrite (or inline) like the loads themselves.
+
 ## 0.1.2
 
 ### Patch Changes

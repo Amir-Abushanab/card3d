@@ -1,6 +1,6 @@
 {
   "name": "@card3d/element",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Drop-in 3D metal cards for any page, Vue, Svelte or plain HTML: the <metal-card> custom element",
   "keywords": [
     "3d",
