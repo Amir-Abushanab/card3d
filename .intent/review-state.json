@@ -282,18 +282,15 @@
       ]
     },
     "source:packages/core/wasm/loader.js": {
-      "fingerprint": "bfa1e9859e02f14f8fa7dd64213f8c55a889b62f7f6ca77985c3c3df0f4748f0",
+      "fingerprint": "07925726a29a07b56047a1def259d42c9f71baed09b93932a09e0327c080a8d5",
       "snapshot": {
-        "packages/core/wasm/loader.js": "96e465b17bdf4333039c62fe789f9ec68d973a075e08e80fa88db1877d8771c9"
+        "packages/core/wasm/loader.js": "d3d266a53360743add56b2a41e979cf5b20be7e32d0475360175c661291b3f95"
       },
-      "head": "003a98524dd7dfbadabf53ac641d6ac24ac0ce52",
+      "head": "12dcb495475174ccfae032fe692bad530b372728",
       "outcome": "no-change",
-      "reason": "The loader preloads a design's engine parts with the main module; covered by engine-stage's update.",
+      "reason": "Internal start-up change: the shader warm-up's dry run (warm.js, loader.js) and CardStage.create's own-device flag, which only the loader passes. No skill documents either.",
       "evidence": [
-        "Native renders of all 159 harness designs x 4 poses and the marquee strip (6 states x 2 sizes) byte-identical before/after, but for addon-vines-glass, which differs run to run before the change too (2 channels off by 1)",
-        "pnpm check:rust, cargo test --workspace (incl. new crates/card3d-tools/tests/swaps.rs: 14 swaps each draw as a fresh build)",
-        "compare.mjs --web --webgl --only 8 designs: all within target (holo-styles' WebGPU rows are known differences); --marquee --web --webgl (CARD3D_NO_ARCHIVE): worst 0.07",
-        "pnpm e2e: 49 passed, 1 failed (scene.e2e.ts:216, a camera-path GIF exported twice differs); it fails the same with the engine, web bindings and loader at this batch's base 2978b60 (2/2 runs), so it predates the batch"
+        "Changed: packages/core/wasm/loader.js at 12dcb495475174ccfae032fe692bad530b372728"
       ]
     },
     "source:packages/core/wasm/marquee.js": {
@@ -445,18 +442,15 @@
       ]
     },
     "source:crates/card3d-web/src/lib.rs": {
-      "fingerprint": "c795de8c6f742d272ad4e4dea5a6751156071be49b3650f869e1ebf0028fc8d7",
+      "fingerprint": "8dd1368b0df83dff867521a74d7c71e582702c861bc54fe0d61e3f80e3ef02d9",
       "snapshot": {
-        "crates/card3d-web/src/lib.rs": "8f794b3237f25ebef6435af7de1ab022b6a65dadeb97db7d7abddc2f02e189ce"
+        "crates/card3d-web/src/lib.rs": "21fbbcc20cf0fb31d9323711ec37fa2aa02fbbb9348866f27eb38ef970216cf7"
       },
-      "head": "003a98524dd7dfbadabf53ac641d6ac24ac0ce52",
+      "head": "12dcb495475174ccfae032fe692bad530b372728",
       "outcome": "no-change",
-      "reason": "WebGPU build: one device per page shared by every view; behaviour embedders see (fall-over of every stage on a lost device) is covered by engine-stage's update.",
+      "reason": "Internal start-up change: the shader warm-up's dry run (warm.js, loader.js) and CardStage.create's own-device flag, which only the loader passes. No skill documents either.",
       "evidence": [
-        "Native renders of all 159 harness designs x 4 poses and the marquee strip (6 states x 2 sizes) byte-identical before/after, but for addon-vines-glass, which differs run to run before the change too (2 channels off by 1)",
-        "pnpm check:rust, cargo test --workspace (incl. new crates/card3d-tools/tests/swaps.rs: 14 swaps each draw as a fresh build)",
-        "compare.mjs --web --webgl --only 8 designs: all within target (holo-styles' WebGPU rows are known differences); --marquee --web --webgl (CARD3D_NO_ARCHIVE): worst 0.07",
-        "pnpm e2e: 49 passed, 1 failed (scene.e2e.ts:216, a camera-path GIF exported twice differs); it fails the same with the engine, web bindings and loader at this batch's base 2978b60 (2/2 runs), so it predates the batch"
+        "Changed: crates/card3d-web/src/lib.rs at 12dcb495475174ccfae032fe692bad530b372728"
       ]
     },
     "source:crates/card3d-engine/src/effects.rs": {
@@ -658,6 +652,18 @@
       "reason": "Dependency cooldown only (ncu 3 -> 7 days); no skill guidance covers it",
       "evidence": [
         "Changed: .ncurc.cjs at 8309c631cea0db42fab51ab81fd7892b82d69dec"
+      ]
+    },
+    "source:packages/core/wasm/warm.js": {
+      "fingerprint": "7921fc346973b2852106abf76887934f957ad40d81d44b409d1c2289ac004639",
+      "snapshot": {
+        "packages/core/wasm/warm.js": "9d2599f124af803bb79ae876360f7a24cf827d485d45bfc839cecb79c1f22ac1"
+      },
+      "head": "12dcb495475174ccfae032fe692bad530b372728",
+      "outcome": "no-change",
+      "reason": "Internal start-up change: the shader warm-up's dry run (warm.js, loader.js) and CardStage.create's own-device flag, which only the loader passes. No skill documents either.",
+      "evidence": [
+        "Changed: packages/core/wasm/warm.js at 12dcb495475174ccfae032fe692bad530b372728"
       ]
     }
   }
