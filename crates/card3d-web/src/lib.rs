@@ -194,11 +194,12 @@ fn quality(v: f64) -> Option<Quality> {
 impl CardStage {
     /// Starts the GPU on `canvas` (sized by the page, device pixels). The stage: `o` = [quality (0
     /// performance, 1 full), fit (0 studio, 1 contain), interactive, intro, reduced motion, fit to
-    /// viewport, default rotation x, y]. The marquee (`marquee`, downloaded now): `o` = [active,
+    /// viewport, default rotation x, y, and 1 for a WebGPU device of its own (not the page's: the
+    /// shader warm-up's dry run)]. The marquee (`marquee`, downloaded now): `o` = [active,
     /// quality, intro, reduced motion] and its lighting preset's id.
     pub async fn create(canvas: web_sys::HtmlCanvasElement, marquee: bool, o: Vec<f64>, lighting: Option<String>) -> Result<CardStage, JsValue> {
-        let (gpu, surface, config, failure) = start(canvas).await?;
         let o = |i: usize| o.get(i).copied().unwrap_or(f64::NAN);
+        let (gpu, surface, config, failure) = start(canvas, !marquee && o(8) == 1.0).await?;
         let scene = if marquee {
             let options = card3d_engine::marquee::Options {
                 active: o(0) != 0.0,
@@ -356,16 +357,30 @@ async fn page() -> Result<Rc<Device>, JsValue> {
 
 /// Starts the GPU on `canvas` (sized by the page, device pixels): the device (`Device`), the canvas's
 /// configured surface, and the failure the device reports.
-async fn start(canvas: web_sys::HtmlCanvasElement) -> Result<(Rc<Gpu>, wgpu::Surface<'static>, wgpu::SurfaceConfiguration, Failure), JsValue> {
+///
+/// `own_device`: on the WebGPU build, a device of its own rather than the page's (the shader warm-up's
+/// dry run, packages/core/wasm/warm.js, which intercepts and then destroys it).
+async fn start(
+    canvas: web_sys::HtmlCanvasElement,
+    own_device: bool,
+) -> Result<(Rc<Gpu>, wgpu::Surface<'static>, wgpu::SurfaceConfiguration, Failure), JsValue> {
     console_error_panic_hook::set_once();
     let err = |e: &dyn std::fmt::Display| JsValue::from_str(&e.to_string());
     let (width, height) = (canvas.width().max(1), canvas.height().max(1));
     #[cfg(not(feature = "webgl"))]
     let (device, surface) = {
-        let device = page().await?;
+        let device = if own_device {
+            let mut desc = wgpu::InstanceDescriptor::new_without_display_handle();
+            desc.backends = wgpu::Backends::BROWSER_WEBGPU;
+            Rc::new(open(wgpu::Instance::new(desc), None).await?)
+        } else {
+            page().await?
+        };
         let surface = device.instance.create_surface(wgpu::SurfaceTarget::Canvas(canvas)).map_err(|e| err(&e))?;
         (device, surface)
     };
+    #[cfg(feature = "webgl")]
+    let _ = own_device; // A WebGL context is the canvas's own anyway.
     #[cfg(feature = "webgl")]
     let (device, surface) = {
         let mut desc = wgpu::InstanceDescriptor::new_without_display_handle();

@@ -38,6 +38,7 @@
 // without falling back or recording anything against WebGPU.
 
 import { isGifSource, playGif } from "./gif-stickers.js";
+import { warmShaders } from "./warm.js";
 
 const KEY = "card3d:webgpu";
 const FAILED_FOR_MS = 7 * 24 * 3600 * 1000;
@@ -366,6 +367,23 @@ async function createStage(backend, canvas, options, current, slot, pose = null)
   for (let attempt = 0; ; attempt++) {
     try {
       const engine = await loadEngine(backend);
+      // The design's shaders compiled in the background first, once a page for each build and set of
+      // engine parts: see warm.js. A card's pipelines are made when its design is applied and drawn.
+      let parts = "";
+      try {
+        parts = engineParts(JSON.parse(current.design)).sort().join(",");
+      } catch {
+        // The engine rejects it below.
+      }
+      await warmShaders(`${backend}:${parts}`, async (spare) => {
+        // A WebGPU device of its own (the page's is shared by every card, and this one is destroyed).
+        const args = stageArgs(options);
+        args[8] = 1;
+        const dry = cardStage(await engine.CardStage.create(spare, false, args, null));
+        await dry.setDesign(current.design, current.images, current.fontFamily);
+        dry.render();
+        return dry;
+      });
       const stage = cardStage(await engine.CardStage.create(canvas, false, stageArgs(options), null));
       stage.setRotation(...slot.rotation);
       stage.setLift(slot.lift);
