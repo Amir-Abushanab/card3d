@@ -16,7 +16,7 @@ metadata:
   type: core
   domain: design-model
   library: "@card3d/core"
-  library_version: "0.1.3"
+  library_version: "0.1.4"
 sources:
   - src/types.ts
   - src/design/**

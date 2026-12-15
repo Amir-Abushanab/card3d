@@ -1,5 +1,12 @@
 # @card3d/element
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [[`195036a`](https://github.com/Amir-Abushanab/card3d/commit/195036a0689ca98a0163d9ff3c737ae9b118ca2a)]:
+  - @card3d/core@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes
