@@ -1,5 +1,11 @@
 # @card3d/core
 
+## 0.1.4
+
+### Patch Changes
+
+- [#11](https://github.com/Amir-Abushanab/card3d/pull/11) [`195036a`](https://github.com/Amir-Abushanab/card3d/commit/195036a0689ca98a0163d9ff3c737ae9b118ca2a) Thanks [@Amir-Abushanab](https://github.com/Amir-Abushanab)! - A card's shaders compile in the background before it is first built. On a cold shader cache (a first visit, a browser or driver update) wgpu's synchronous pipeline creation held every frame on the page; the stage is now built once on a throwaway canvas (on WebGPU with a device of its own, not the page's), its pipelines going to `createRenderPipelineAsync` (WebGPU) or `KHR_parallel_shader_compile` (WebGL), so the real stage finds them compiled. On a fast Mac the worst cold frame drops by about 100–200 ms on either backend; most of what's left is the GPU device starting and the design's images uploading.
+
 ## 0.1.3
 
 ### Patch Changes
